@@ -1,12 +1,20 @@
-const fs = require('fs');
-const path = require('path');
+const path = require("path");
+const dotenv = require("dotenv");
 
 module.exports = function loadEnv() {
-  const envFile = path.join(__dirname, '..', '.env');
-  if (!fs.existsSync(envFile)) return;
-  for (const line of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) {
-    const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
-    if (!match || match[1].startsWith('#') || process.env[match[1]] !== undefined) continue;
-    process.env[match[1]] = match[2].replace(/^(["'])(.*)\1$/, '$2');
+  const envPath = path.resolve(__dirname, "../.env");
+
+  const result = dotenv.config({ path: envPath });
+
+  if (result.error) {
+    console.error("Could not load backend/.env:", result.error.message);
+    return;
   }
+
+  console.log("Loaded environment file:", envPath);
+  console.log("Admin email configured:", Boolean(process.env.ADMIN_EMAIL));
+  console.log(
+    "Admin password configured:",
+    Boolean(process.env.ADMIN_PASSWORD),
+  );
 };
