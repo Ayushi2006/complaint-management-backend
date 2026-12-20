@@ -6,7 +6,7 @@ require('./utils/loadEnv')();
 
 const complaintRoutes = require('./routes/complaintRoutes');
 const authRoutes = require('./routes/authRoutes');
-
+ 
 const {
   requireAuth,
   ensureAdminAccount,
