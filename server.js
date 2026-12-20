@@ -5,7 +5,6 @@ const cookieParser = require('cookie-parser');
 require('./utils/loadEnv')();
 
 const complaintRoutes = require('./routes/complaintRoutes');
-
 const authRoutes = require('./routes/authRoutes');
  
 const {
